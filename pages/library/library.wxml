@@ -1,11 +1,19 @@
 <view class="container">
- <input value="{{kw}}" bindinput="onKw" placeholder="搜索标题 / 标签 / 提示词（共{{total}}条）"/>
- <scroll-view scroll-x style="white-space:nowrap;margin:20rpx 0"><view wx:for="{{topics}}" wx:key="*this" class="chip {{topic===item?'on':''}}" data-v="{{item}}" bindtap="pickTopic">{{item}}</view></scroll-view>
- <view class="sub">点任意一条载入创作页，可改参数后生图（原为视频提示词时会自动按画面生成静态图）</view>
- <view wx:for="{{list}}" wx:key="slug" class="card" style="display:flex;gap:20rpx;margin-top:20rpx" data-slug="{{item.slug}}" bindtap="use">
-  <image src="{{item.cover}}" mode="aspectFill" style="width:160rpx;height:200rpx;border-radius:16rpx;background:#334155" lazy-load/>
-  <view style="flex:1"><view style="font-weight:600">{{item.title}}</view>
-   <view class="sub" style="margin:8rpx 0">{{item.topic}} · {{item.ratio}} · {{item.kind==='video'?'视频':'图片'}}</view>
-   <view class="sub">{{item.tags.join(' / ')}}</view></view></view>
- <view wx:if="{{!list.length}}" class="sub" style="text-align:center;margin-top:60rpx">没有匹配的提示词</view>
+ <view class="hero"><view class="hero-title">提示词库</view><view class="hero-sub">点任意一条载入创作页；视频提示词载入后点「优化当前提示词」可转成静态图片提示词</view></view>
+ <input value="{{kw}}" bindinput="onKw" placeholder="搜索标题 / 提示词（共 {{total}} 条）"/>
+ <view class="seg">
+  <view class="seg-item {{kind==='image'?'on':''}}" data-v="image" bindtap="pickKind">图片提示词</view>
+  <view class="seg-item {{kind==='video'?'on':''}}" data-v="video" bindtap="pickKind">视频转图片</view>
+  <view class="seg-item {{kind==='all'?'on':''}}" data-v="all" bindtap="pickKind">全部</view>
+ </view>
+ <scroll-view scroll-x class="topics"><view wx:for="{{topics}}" wx:key="*this" class="chip {{topic===item?'on':''}}" data-v="{{item}}" bindtap="pickTopic">{{item}}</view></scroll-view>
+ <view class="grid">
+  <view wx:for="{{list}}" wx:key="slug" class="gcard" data-slug="{{item.slug}}" bindtap="use">
+   <image src="{{item.cover}}" mode="aspectFill" class="gcover" lazy-load/>
+   <view class="gtitle">{{item.title}}</view>
+   <view class="gmeta">{{item.topic}} · {{item.ratio}}</view>
+   <view style="margin-top:10rpx"><text class="badge {{item.kind==='video'?'video':''}}">{{item.kind==='video'?'视频':'图片'}}</text></view>
+  </view>
+ </view>
+ <view wx:if="{{!list.length}}" class="empty">没有匹配的提示词<br/>换个关键词或分类试试</view>
 </view>

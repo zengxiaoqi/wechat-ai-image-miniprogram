@@ -1,14 +1,27 @@
 <view class="container">
- <view class="card"><view class="title">一句话描述</view>
-  <textarea value="{{simple}}" bindinput="onSimple" placeholder="例如：一只橘猫在窗台晒太阳" maxlength="200" auto-height/>
-  <view style="margin-top:20rpx"><view wx:for="{{styles}}" wx:key="*this" class="chip {{style===item?'on':''}}" data-v="{{item}}" bindtap="pickStyle">{{item}}</view></view>
-  <button class="btn" loading="{{optimizing}}" disabled="{{optimizing}}" bindtap="optimize">✨ AI 优化提示词</button></view>
- <view class="card"><view class="title">提示词（可编辑）</view>
-  <view wx:if="{{fromLib}}" class="sub">来自提示词库：{{fromLib}}</view>
-  <textarea value="{{prompt}}" bindinput="onPrompt" placeholder="优化结果会出现在这里，也可以从提示词库选一条，或直接手写" maxlength="1500" style="min-height:220rpx"/>
-  <view style="margin-top:20rpx"><view wx:for="{{ratios}}" wx:key="*this" class="chip {{ratio===item?'on':''}}" data-v="{{item}}" bindtap="pickRatio">{{item}}</view></view>
-  <button class="btn" loading="{{generating}}" disabled="{{generating}}" bindtap="generate">{{generating?'生成中，约需十几秒…':'🎨 生成图片'}}</button></view>
- <view wx:if="{{imageUrl}}" class="card"><image src="{{imageUrl}}" mode="widthFix" style="width:100%;border-radius:16rpx" bindtap="preview"/>
-  <button class="btn-ghost" style="margin-top:20rpx" bindtap="save">保存到相册</button>
-  <view class="sub" style="margin-top:12rpx">图片链接12小时有效，喜欢请及时保存。</view></view>
+ <view class="hero"><view class="hero-title">一句话，<text class="accent">画出来</text></view><view class="hero-sub">描述画面，AI 帮你写提示词，再生成图片</view></view>
+ <view class="card">
+  <view class="step-head"><view class="step-no">1</view><view class="title">一句话描述</view></view>
+  <view class="ta-wrap"><textarea class="ta" value="{{simple}}" bindinput="onSimple" placeholder="例如：一只橘猫在窗台晒太阳" maxlength="200" auto-height/><cover-view class="ta-opt {{optimizing?'busy':''}}" bindtap="optimize">{{optimizing?'优化中…':'✦ 优化'}}</cover-view></view>
+  <view style="margin-top:22rpx"><view wx:for="{{styles}}" wx:key="*this" class="chip {{style===item?'on':''}}" data-v="{{item}}" bindtap="pickStyle">{{item}}</view></view>
+ </view>
+ <view class="card">
+  <view class="step-head"><view class="step-no">2</view><view class="title">提示词</view><view class="title-hint">可编辑</view></view>
+  <view wx:if="{{fromLib}}" class="sub" style="margin-bottom:14rpx">来自提示词库：{{fromLib}}</view>
+  <view class="ta-wrap"><textarea class="ta" value="{{prompt}}" bindinput="onPrompt" placeholder="优化结果会出现在这里，也可以从提示词库选一条，或直接手写" maxlength="1500" style="min-height:230rpx"/><cover-view class="ta-opt {{refining?'busy':''}}" bindtap="refine">{{refining?'优化中…':'✦ 优化'}}</cover-view></view>
+  <view style="margin-top:26rpx" class="sub">画幅</view>
+  <view style="margin-top:14rpx"><view wx:for="{{ratios}}" wx:key="*this" class="chip {{ratio===item?'on':''}}" data-v="{{item}}" bindtap="pickRatio">{{item}}</view></view>
+  <view class="sub" style="margin-top:8rpx">参考图（图生图，可选）</view>
+  <view style="margin-top:14rpx">
+   <view wx:if="{{!refImage}}" class="ref-add" bindtap="chooseRef">＋ 选一张参考图</view>
+   <view wx:else class="ref-row"><image src="{{refImage}}" mode="aspectFill" class="ref-thumb"/><view class="chip" bindtap="chooseRef">换一张</view><view class="chip" bindtap="clearRef">不用参考图</view></view>
+  </view>
+ </view>
+ <button class="btn gen-btn" loading="{{generating}}" disabled="{{generating}}" bindtap="generate">{{generating?'生成中，约需十几秒…':'生成图片'}}</button>
+ <view wx:if="{{imageUrl}}" class="card result">
+  <view class="step-head"><view class="step-no">3</view><view class="title">生成结果</view><view class="title-hint">点图预览</view></view>
+  <image src="{{imageUrl}}" mode="widthFix" class="result-img" bindtap="preview"/>
+  <button class="btn" bindtap="save">保存到相册</button>
+  <view class="sub" style="margin-top:14rpx;text-align:center">图片链接 12 小时有效，喜欢请及时保存</view>
+ </view>
 </view>

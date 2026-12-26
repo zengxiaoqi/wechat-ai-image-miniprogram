@@ -1,8 +1,19 @@
 <view class="container">
- <view wx:if="{{!works.length}}" class="sub" style="text-align:center;margin-top:80rpx">还没有作品，去创作页生成第一张吧</view>
- <view wx:for="{{works}}" wx:key="time" class="card">
-  <image src="{{item.url}}" mode="widthFix" style="width:100%;border-radius:16rpx" data-url="{{item.url}}" bindtap="preview"/>
-  <view class="sub" style="margin-top:12rpx">{{item.ratio}} · {{item.prompt}}</view>
-  <button class="btn-ghost" size="mini" style="margin-top:12rpx" data-p="{{item.prompt}}" bindtap="copy">复制提示词</button></view>
- <button wx:if="{{works.length}}" class="btn-ghost" bindtap="clear">清空记录</button>
+ <view class="hero"><view class="hero-title">我的作品</view><view class="hero-sub">生成记录保存在本机，图片链接 12 小时有效</view></view>
+ <view wx:if="{{!works.length}}" class="empty">还没有作品<br/>去创作页生成第一张吧</view>
+ <view class="grid">
+  <view wx:for="{{works}}" wx:key="time" class="gcard">
+   <image src="{{item.url}}" mode="aspectFill" class="gcover" data-url="{{item.url}}" bindtap="preview"/>
+   <view class="gmeta" style="margin-top:14rpx">{{item.ratio}}</view>
+   <view class="gtitle" style="font-size:26rpx;font-weight:400;color:#aeb9c9">{{item.prompt}}</view>
+   <view class="ops">
+    <button class="btn-ghost op" data-i="{{index}}" bindtap="edit">编辑</button>
+    <button class="btn-ghost op" data-i="{{index}}" bindtap="redo">重做</button>
+    <button class="btn-ghost op" data-p="{{item.prompt}}" bindtap="copy">复制</button>
+    <button class="btn-ghost op" data-i="{{index}}" bindtap="save">保存</button>
+    <button class="btn-ghost op danger" data-i="{{index}}" bindtap="del">删除</button>
+   </view>
+  </view>
+ </view>
+ <button wx:if="{{works.length}}" class="btn-ghost" style="margin-top:34rpx" bindtap="clear">清空记录</button>
 </view>

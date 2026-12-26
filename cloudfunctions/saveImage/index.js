@@ -1,0 +1,4 @@
+const cloud=require('wx-server-sdk');const https=require('https');
+cloud.init({env:cloud.DYNAMIC_CURRENT_ENV});
+function download(url){return new Promise((resolve,reject)=>{https.get(url,res=>{if(res.statusCode>=300&&res.statusCode<400&&res.headers.location)return download(res.headers.location).then(resolve,reject);if(res.statusCode!==200)return reject(new Error('download '+res.statusCode));const chunks=[];res.on('data',c=>chunks.push(c));res.on('end',()=>resolve(Buffer.concat(chunks)));}).on('error',reject);});}
+exports.main=async(event)=>{try{const url=String(event.url||'');const u=new URL(url);if(u.protocol!=='https:'||!u.hostname.endsWith('.myqcloud.com'))return{error:'只允许保存生图域名图片'};const buf=await download(url);const up=await cloud.uploadFile({cloudPath:'ai-images/'+Date.now()+'.jpg',fileContent:buf});return{fileID:up.fileID};}catch(e){return{error:String(e&&e.message||e)};}};

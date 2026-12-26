@@ -1,1 +1,10 @@
-button{margin-top:20rpx}
+button{margin-top:22rpx}
+.gen-btn{margin:4rpx 0 26rpx;height:104rpx;line-height:104rpx;font-size:34rpx}
+.ref-add{border:2rpx dashed rgba(255,255,255,.22);border-radius:20rpx;padding:30rpx;text-align:center;color:#aeb9c9;font-size:28rpx;background:rgba(255,255,255,.03)}
+.ref-row{display:flex;align-items:center;gap:16rpx}
+.ref-thumb{width:128rpx;height:128rpx;border-radius:18rpx;border:1rpx solid rgba(255,255,255,.16)}
+.result-img{width:100%;border-radius:22rpx}
+.ta-wrap{position:relative}
+.ta{padding-bottom:84rpx}
+.ta-opt{position:absolute;right:16rpx;bottom:16rpx;padding:12rpx 26rpx;border-radius:999rpx;background:rgba(245,158,11,.18);border:1rpx solid rgba(245,158,11,.6);color:#fbbf24;font-size:26rpx;font-weight:700;line-height:1.4}
+.ta-opt.busy{opacity:.55}
