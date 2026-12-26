@@ -1,6 +1,6 @@
 <view class="container">
  <view class="hero"><view class="hero-title">提示词库</view><view class="hero-sub">点任意一条载入创作页；视频提示词载入后点「优化当前提示词」可转成静态图片提示词</view></view>
- <input value="{{kw}}" bindinput="onKw" placeholder="搜索标题 / 提示词（共 {{total}} 条）"/>
+ <input class="search" value="{{kw}}" bindinput="onKw" placeholder="搜索标题 / 提示词（共 {{total}} 条）" placeholder-class="search-ph"/>
  <view class="seg">
   <view class="seg-item {{kind==='image'?'on':''}}" data-v="image" bindtap="pickKind">图片提示词</view>
   <view class="seg-item {{kind==='video'?'on':''}}" data-v="video" bindtap="pickKind">视频转图片</view>
