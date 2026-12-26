@@ -1,0 +1,14 @@
+<view class="container">
+ <view class="card"><view class="title">一句话描述</view>
+  <textarea value="{{simple}}" bindinput="onSimple" placeholder="例如：一只橘猫在窗台晒太阳" maxlength="200" auto-height/>
+  <view style="margin-top:20rpx"><view wx:for="{{styles}}" wx:key="*this" class="chip {{style===item?'on':''}}" data-v="{{item}}" bindtap="pickStyle">{{item}}</view></view>
+  <button class="btn" loading="{{optimizing}}" disabled="{{optimizing}}" bindtap="optimize">✨ AI 优化提示词</button></view>
+ <view class="card"><view class="title">提示词（可编辑）</view>
+  <view wx:if="{{fromLib}}" class="sub">来自提示词库：{{fromLib}}</view>
+  <textarea value="{{prompt}}" bindinput="onPrompt" placeholder="优化结果会出现在这里，也可以从提示词库选一条，或直接手写" maxlength="1500" style="min-height:220rpx"/>
+  <view style="margin-top:20rpx"><view wx:for="{{ratios}}" wx:key="*this" class="chip {{ratio===item?'on':''}}" data-v="{{item}}" bindtap="pickRatio">{{item}}</view></view>
+  <button class="btn" loading="{{generating}}" disabled="{{generating}}" bindtap="generate">{{generating?'生成中，约需十几秒…':'🎨 生成图片'}}</button></view>
+ <view wx:if="{{imageUrl}}" class="card"><image src="{{imageUrl}}" mode="widthFix" style="width:100%;border-radius:16rpx" bindtap="preview"/>
+  <button class="btn-ghost" style="margin-top:20rpx" bindtap="save">保存到相册</button>
+  <view class="sub" style="margin-top:12rpx">图片链接12小时有效，喜欢请及时保存。</view></view>
+</view>

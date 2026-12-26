@@ -1,0 +1,8 @@
+<view class="container">
+ <view wx:if="{{!works.length}}" class="sub" style="text-align:center;margin-top:80rpx">还没有作品，去创作页生成第一张吧</view>
+ <view wx:for="{{works}}" wx:key="time" class="card">
+  <image src="{{item.url}}" mode="widthFix" style="width:100%;border-radius:16rpx" data-url="{{item.url}}" bindtap="preview"/>
+  <view class="sub" style="margin-top:12rpx">{{item.ratio}} · {{item.prompt}}</view>
+  <button class="btn-ghost" size="mini" style="margin-top:12rpx" data-p="{{item.prompt}}" bindtap="copy">复制提示词</button></view>
+ <button wx:if="{{works.length}}" class="btn-ghost" bindtap="clear">清空记录</button>
+</view>

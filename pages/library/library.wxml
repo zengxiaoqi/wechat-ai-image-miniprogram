@@ -1,0 +1,11 @@
+<view class="container">
+ <input value="{{kw}}" bindinput="onKw" placeholder="搜索标题 / 标签 / 提示词（共{{total}}条）"/>
+ <scroll-view scroll-x style="white-space:nowrap;margin:20rpx 0"><view wx:for="{{topics}}" wx:key="*this" class="chip {{topic===item?'on':''}}" data-v="{{item}}" bindtap="pickTopic">{{item}}</view></scroll-view>
+ <view class="sub">点任意一条载入创作页，可改参数后生图（原为视频提示词时会自动按画面生成静态图）</view>
+ <view wx:for="{{list}}" wx:key="slug" class="card" style="display:flex;gap:20rpx;margin-top:20rpx" data-slug="{{item.slug}}" bindtap="use">
+  <image src="{{item.cover}}" mode="aspectFill" style="width:160rpx;height:200rpx;border-radius:16rpx;background:#334155" lazy-load/>
+  <view style="flex:1"><view style="font-weight:600">{{item.title}}</view>
+   <view class="sub" style="margin:8rpx 0">{{item.topic}} · {{item.ratio}} · {{item.kind==='video'?'视频':'图片'}}</view>
+   <view class="sub">{{item.tags.join(' / ')}}</view></view></view>
+ <view wx:if="{{!list.length}}" class="sub" style="text-align:center;margin-top:60rpx">没有匹配的提示词</view>
+</view>
